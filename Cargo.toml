@@ -34,7 +34,7 @@ thiserror = "2.0"
 
 [target.'cfg(windows)'.dependencies.windows-sys]
 features = ["Win32_Foundation", "Win32_System_Pipes"]
-version = "0.61"
+version = "0.101"
 
 [dependencies.serde]
 features = ["derive"]
