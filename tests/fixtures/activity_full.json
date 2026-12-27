@@ -1,6 +1,8 @@
 {
     "state": "rusting",
+    "state_url": "https://example.com",
     "details": "detailed",
+    "details_url": "https://example.com",
     "instance": true,
     "timestamps": {
         "start": 1000,
@@ -9,8 +11,10 @@
     "assets": {
         "large_image": "ferris",
         "large_text": "Ferris",
+        "large_url": "https://example.com",
         "small_image": "rusting",
-        "small_text": "Rusting..."
+        "small_text": "Rusting...",
+        "small_url": "https://example.com"
     },
     "party": {
         "id": "party",
