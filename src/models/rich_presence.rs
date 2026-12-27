@@ -75,7 +75,9 @@ builder! {ActivityJoinRequestEvent
 builder! {Activity
     name: String => if feature = "unstable_name",
     state: String,
+    state_url: String,
     details: String,
+    details_url: String,
     instance: bool,
     status_display: DisplayType alias = "status_display_type",
     activity_type: ActivityType alias = "type",
@@ -94,8 +96,10 @@ builder! {ActivityTimestamps
 builder! {ActivityAssets
     large_image: String,
     large_text: String,
+    large_url: String,
     small_image: String,
     small_text: String,
+    small_url: String,
 }
 
 builder! {ActivityParty
@@ -218,14 +222,18 @@ mod tests {
 
         let activity = Activity::new()
             .state("rusting")
+            .state_url("https://example.com")
             .details("detailed")
+            .details_url("https://example.com")
             .instance(true)
             .timestamps(|t| t.start(1000).end(2000))
             .assets(|a| {
                 a.large_image("ferris")
                     .large_text("Ferris")
+                    .large_url("https://example.com")
                     .small_image("rusting")
                     .small_text("Rusting...")
+                    .small_url("https://example.com")
             })
             .append_buttons(|button| button.label("Click Me!"))
             .append_buttons(|button| button.label("Click Me Too!").url("https://example.com"))
